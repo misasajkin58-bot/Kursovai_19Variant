@@ -6,3 +6,8 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+
+#define CAPACITY 128      // размер буфера
+#define TIME_LIMIT 60     // минут
+#define COUNT_LIMIT 100   // записей
+#define FILL_PERCENT 96   // заполнение буфера
