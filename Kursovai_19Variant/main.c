@@ -17,3 +17,9 @@ typedef struct {
     char disk[32];
     long long reads, writes;
 } Event;
+
+// Разбор строки формата "час:минута disk reads writes"
+int parseEvent(const char* line, Event* e) {
+    char extra;
+    int count = sscanf(line, "%d:%d %31s %lld %lld %c",
+        &e->h, &e->m, e->disk, &e->reads, &e->writes, &extra);
