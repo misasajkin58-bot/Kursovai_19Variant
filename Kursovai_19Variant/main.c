@@ -11,3 +11,9 @@
 #define TIME_LIMIT 60     // минут
 #define COUNT_LIMIT 100   // записей
 #define FILL_PERCENT 96   // заполнение буфера
+
+typedef struct {
+    int h, m;
+    char disk[32];
+    long long reads, writes;
+} Event;
