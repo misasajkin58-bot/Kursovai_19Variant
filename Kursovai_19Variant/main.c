@@ -83,3 +83,12 @@ int main(void) {
             return 1;
         }
     }
+
+    // Остаток сохраняем при завершении
+    if (n > 0 && !archive(buf, &n)) {
+        printf("Ошибка записи архива\n");
+        return 1;
+    }
+    printf("Дубликатов: %d\nОшибочных строк: %d\n", duplicates, errors);
+    return 0;
+}
