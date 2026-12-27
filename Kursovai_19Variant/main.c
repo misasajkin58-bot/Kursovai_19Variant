@@ -56,3 +56,9 @@ int archive(const Event buf[], int* n) {
     for (int i = 0; i < *n; i++)
         fprintf(out, "%d:%02d;%s;%lld;%lld\n",
             buf[i].h, buf[i].m, buf[i].disk, buf[i].reads, buf[i].writes);
+
+    if (fclose(out) != 0) return 0;
+    printf("Архивировано записей: %d\n", *n);
+    *n = 0;
+    return 1;
+}
