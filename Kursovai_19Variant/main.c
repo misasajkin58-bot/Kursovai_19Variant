@@ -62,3 +62,11 @@ int archive(const Event buf[], int* n) {
     *n = 0;
     return 1;
 }
+
+int main(void) {
+    Event buf[CAPACITY];
+    int n = 0, duplicates = 0, errors = 0;
+    char line[256];
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);   // русский текст в консоли
+#endif
