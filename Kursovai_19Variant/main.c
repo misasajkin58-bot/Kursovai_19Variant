@@ -42,3 +42,17 @@ int needArchive(const Event buf[], int n) {
     int first = buf[0].h * 60 + buf[0].m;
     int last = buf[n - 1].h * 60 + buf[n - 1].m;
     int span = (last - first + 1440) % 1440;   // переход через полночь
+
+    int met = (span >= TIME_LIMIT)
+        + (n >= COUNT_LIMIT)
+        + (n * 100 >= CAPACITY * FILL_PERCENT);
+    return met >= 2;
+}
+
+// Дописывает буфер в архив и очищает его
+int archive(const Event buf[], int* n) {
+    FILE* out = fopen("archive.csv", "a");
+    if (out == NULL) return 0;
+    for (int i = 0; i < *n; i++)
+        fprintf(out, "%d:%02d;%s;%lld;%lld\n",
+            buf[i].h, buf[i].m, buf[i].disk, buf[i].reads, buf[i].writes);
