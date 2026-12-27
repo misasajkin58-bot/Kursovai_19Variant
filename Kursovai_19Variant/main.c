@@ -35,3 +35,10 @@ int parseEvent(const char* line, Event* e) {
         return 0;
     }
 }
+
+// Регламент: выполнены хотя бы 2 условия из 3
+int needArchive(const Event buf[], int n) {
+    if (n == 0) return 0;
+    int first = buf[0].h * 60 + buf[0].m;
+    int last = buf[n - 1].h * 60 + buf[n - 1].m;
+    int span = (last - first + 1440) % 1440;   // переход через полночь
