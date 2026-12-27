@@ -70,3 +70,16 @@ int main(void) {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);   // русский текст в консоли
 #endif
+
+    while (fgets(line, sizeof(line), stdin)) {
+        if (line[0] == '\n') continue;
+        Event e;
+        if (!parseEvent(line, &e)) { errors++; continue; }
+        if (isDuplicate(buf, n, &e)) { duplicates++; continue; }
+        if (n == CAPACITY) { printf("Буфер переполнен\n"); return 1; }
+        buf[n++] = e;
+        if (needArchive(buf, n) && !archive(buf, &n)) {
+            printf("Ошибка записи архива\n");
+            return 1;
+        }
+    }
