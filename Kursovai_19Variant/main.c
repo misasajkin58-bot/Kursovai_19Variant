@@ -23,3 +23,15 @@ int parseEvent(const char* line, Event* e) {
     char extra;
     int count = sscanf(line, "%d:%d %31s %lld %lld %c",
         &e->h, &e->m, e->disk, &e->reads, &e->writes, &extra);
+
+    return count == 5 && e->h >= 0 && e->h < 24 && e->m >= 0 && e->m < 60
+        && e->reads >= 0 && e->writes >= 0;
+
+    // Дубликат: совпадают диск и время (линейный поиск)
+    int isDuplicate(const Event buf[], int n, const Event * e) {
+        for (int i = 0; i < n; i++)
+            if (strcmp(buf[i].disk, e->disk) == 0 && buf[i].h == e->h && buf[i].m == e->m)
+                return 1;
+        return 0;
+    }
+}
